@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{graphicx,booktabs,amsmath,placeins,needspace,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[super,comma,sort&compress]{natbib}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\linespread{1.105}
+\renewcommand{\bibfont}{\linespread{1.075}\small\raggedright}
+\setlength{\bibsep}{5.3pt}
+\newcommand{\gene}{\emph{DPH5}}
+\newcommand{\vc}{\emph{VCPKMT}}
+\newcommand{\lshift}{\ensuremath{\Delta L}}
+\newcommand{\leg}[2]{\par\begingroup\small\noindent\textbf{#1} #2\par\endgroup}
+\newcommand{\pic}[2]{\par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{figures/#2.pdf}}\par\smallskip}
+\newcommand{\ssec}[1]{\subsection*{#1}}
+\title{\vspace{-1.6em}A human \emph{DPH5} exon responds differently to RNA\\surveillance inhibition on two splice backgrounds}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small \textsuperscript{1}Vaionex Corporation}\\
+{\small \textsuperscript{2}Cornell University}\\
+{\small Correspondence: robin@vaionex.com}}
+\date{14 December 2026}
+\begin{document}
+\special{pdf:docinfo << /Title (A human DPH5 exon responds differently to RNA surveillance inhibition on two splice backgrounds) /Author (Robin Gounder and Samuel Schmidt) /Keywords (DPH5, splicing, nonsense-mediated decay, SMG1, UPF1) >>}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+Does a small change in exon inclusion imply that the exon responds weakly to RNA surveillance? In an exploratory analysis of human long-read RNA data, we identified four \emph{DPH5} transcripts in which an upstream splice acceptor places the same 104-nucleotide cassette either within the predicted coding sequence or downstream of an early stop. In primary lung cells from seven donors, cassette inclusion across these four transcripts rose by 4.9 percentage points during SMG1 inhibition. Among early-stop transcripts it rose from 16.1\% to 76.2\%, compared with 79.1\% to 81.6\% among later-stop transcripts. The difference between changes was 57.6 points (95\% donor bootstrap interval 51.0--63.7). It was positive in every donor and fell to 30.0 points when we included all 36 models with the same local splice paths. The early-stop forms became more abundant relative to the later-stop forms, partly offsetting the rise in inclusion. PacBio and direct RNA estimates in HCT116 cells showed a similar contrast after UPF1 depletion. Direct counts of reads spanning both sites gave positive association shifts in HCT116 and NCI-H838, with both intervals spanning zero. Sparse HeLa reads shifted in the opposite direction. Both early-stop forms meet the positional rule for nonsense-mediated decay. A model fitted to other genes distinguished the two forms by downstream junction count but underestimated the shift in every lung donor. The contributions of altered production and differential decay remain unresolved.
+\end{abstract}
+\noindent\textbf{Keywords}\quad alternative splicing, nonsense-mediated mRNA decay, \emph{DPH5}, exon junctions, SMG1, UPF1, long-read RNA sequencing
+
+\section*{Introduction}
+An exon can show little change in overall inclusion even if its inclusion changes sharply in one group of transcripts. An upstream splice choice can define such a group. A long RNA read can establish which choices occur on the same molecule. It cannot tell us how often the cell originally produced that combination. Between splicing and measurement, the cell may retain an RNA in the nucleus, translate it or degrade it. A recurrent combination can therefore reflect coordinated splicing, preferential survival or both.\cite{wang,tilgner2,tilgner,glinos,review}
+
+\clearpage
+Alternative splicing can regulate RNA abundance by introducing a premature termination codon. This connection is widespread in human genes and contributes to the autoregulation of splicing factors.\cite{lewis,sureau,lareau,ni,globalsp} A familiar example is a cassette exon whose inclusion triggers nonsense-mediated mRNA decay (NMD). Here we consider a different arrangement. An upstream splice choice can move the stop codon ahead of a downstream cassette. The cassette then changes the structure of the untranslated region even when its inclusion leaves the predicted protein sequence unchanged.
+
+Splicing deposits exon junction complexes upstream of exon boundaries.\cite{lehir,moore} In mammalian transcripts, a stop more than about 50--55 nucleotides before the final exon junction is a useful indicator of NMD susceptibility.\cite{nagy,thermann,nmd,kurosaki} The rule makes no quantitative distinction between two RNAs that both meet it. Several lines of evidence suggest that such a distinction matters. Termination context and the proximity of poly(A)-binding protein influence NMD, and UPF1 binding varies with the sequence downstream of termination.\cite{singh,hogg,hurt} Single-molecule experiments showed that downstream intron number and position affect decay efficiency.\cite{hoek} Analyses of human variants, long-read transcriptomes and isoform-resolved kinetics likewise reveal substantial variation among predicted targets.\cite{lindeboom,teran,kar,mabin}
+
+Recent work shows why a change in exon inclusion alone cannot quantify NMD sensitivity.\cite{metrics} A related problem arises when another splice choice divides the transcripts carrying that exon into groups. Consider two alternative acceptors and a cassette that can be included or skipped after either acceptor. Suppose only the two RNAs made with the second acceptor meet the positional rule. If NMD depletes both equally, it changes the abundance of that acceptor but leaves the odds ratio between acceptor choice and cassette inclusion unchanged. If one of the two RNAs is depleted more strongly, the odds ratio changes as well. A control selected using the binary rule would miss this possibility.
+
+We examined this prediction in primary lung cells studied by Leshem and colleagues and in HCT116 cells studied by Boehm and colleagues.\cite{lung,boehm} We first estimated how transcript structure predicted differences in RNA composition between conditions. We then looked for splice combinations for which junction counts and a binary classification made different predictions. At \gene{}, we could compare inclusion of one exon in two predicted translation contexts and measure how much of the response remained visible when the contexts were combined.
+
+\section*{Results}
+\ssec{An acceptor shift changes the coding context of a cassette exon}
+At \gene{}, two splice acceptors 43 nucleotides apart yield either 121 or 78 nucleotides of the same exon. A 40-nucleotide exon shared by all four forms separates this choice from a 104-nucleotide cassette. Both datasets contained all four combinations. Corresponding paths had identical intron boundaries, the same predicted initiation coordinate and matching predicted stops (Fig.~1a).
+
+\clearpage
+\pic{1}{paths}
+\leg{Figure 1. Four \emph{DPH5} transcripts separate cassette inclusion from its coding consequence.}{\textbf{a}, Local exon structures in transcriptional order, drawn schematically. Dark and green blocks lie in the predicted coding sequence. The outlined orange block is the same cassette downstream of an early stop. Orange bars mark stops. Distances below the early-stop forms count nucleotides from the end of the stop to each junction along the mature RNA. The right column counts junctions at least 56 nucleotides beyond the stop. \textbf{b}, Cassette inclusion conditional on each acceptor in vehicle (Veh.) and during SMG1 inhibition (SMG1i). Thin lines join donor means. Diamonds give the mean across seven donors. \textbf{c}, Change in log$_2$ odds ratio for each donor and each HCT116 platform. The dashed line marks the two-step prediction of $+1.90$ log$_2$ units. The two platforms measure the same experimental system.}
+
+\medskip
+With the longer acceptor exon, translation is predicted to end in the last exon whether the cassette is skipped (form $a$) or included ($b$). The predicted coding lengths including the stop are 723 and 858 nucleotides. With the shorter exon, the reading frame changes and translation is predicted to end within that exon. The two resulting forms ($c$ and $d$) share the same 405-nucleotide coding sequence. Their first two downstream junctions lie 42 and 82 nucleotides after the stop. Inclusion adds a third at 186 nucleotides. The identity of the nearest junction beyond the usual threshold therefore stays fixed while the number beyond it changes.
+
+\clearpage
+\ssec{The early-stop forms account for most of the response}
+In vehicle-treated lung cells, the fraction of cassette-containing RNA differed by 63.0 percentage points between the two acceptors. After SMG1 inhibition the gap narrowed to 5.4 points (Fig.~1b). Among early-stop forms the inclusion fraction rose by 60.1 points, compared with 2.5 points among later-stop forms. The difference between changes was 57.6 points (stratified donor bootstrap interval 51.0--63.7). Omitting each donor in turn gave estimates from 55.8 to 60.1 points.
+
+We measured association as the log$_2$ odds of inclusion on the early-stop background relative to the later-stop background. This quantity, $L$, was $-4.56$ in vehicle and $-0.57$ after inhibition. The change of $+4.00$ (donor bootstrap interval $+3.49$ to $+4.39$) log$_2$ units corresponds to a roughly 16-fold increase in the ratio of inclusion odds. It does not imply a 16-fold increase in total \gene{} RNA. The donor means ranged from $+2.62$ to $+4.56$ (Fig.~1c). All 13 donor-by-cell-type comparisons were positive, including the three cell types obtained from the same three donors (Supplementary Fig.~S1).
+
+All four paths had nonzero counts in each lung comparison. Some baseline fractions rested on as few as six early-stop assignments. Requiring at least 20 early-stop assignments per condition retained eight comparisons in six donors. The difference in changes was 56.3 points and remained positive in each comparison. Without a continuity correction the mean change in $L$ was $+4.21$. Using an offset of one instead of half a count gave $+3.83$. A conditional analysis fixing the marginal use of each splice choice in each condition and the total count of each path across conditions estimated a common shift of $+3.80$ log$_2$ units. The conditional estimate therefore remains large after accounting for the marginal frequencies.
+
+\ssec{The contrast recurs after UPF1 depletion in HCT116 cells}
+The HCT116 long-read study measured the response to depletion of a different NMD factor.\cite{boehm} At 12 hours, early-stop inclusion rose by 55.4 points on PacBio and 48.4 points on direct RNA sequencing. Later-stop inclusion fell slightly on both platforms (Table~1). The association shifts were positive for both library indices on each platform, ranging from $+2.76$ to $+3.80$. These measurements provide cross-platform support within one cell line.
+
+Boehm et al. had already classified both early-stop transcripts as NMD targets in their Supplementary Table~S3.\cite{boehm} They assigned form $d$ (NMDRHT00006444) to the early upregulated cluster and recorded form $c$ (NMDRHT00002751) as expressed without a significant direction. The two entries share one ORFquant reading-frame identifier. That shared signal cannot identify which RNA supplied the ribosome footprints. Our comparison asks how the response differs across the two acceptors using all four forms.
+
+\begin{center}\small
+\begin{minipage}{\linewidth}
+\leg{Table 1. Cassette inclusion conditional on the upstream acceptor.}{The first four numerical columns are percentages. The final column gives the change in $L$ in log$_2$ units.}
+\smallskip
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Later stop} & \multicolumn{2}{c}{Early stop} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Source & Baseline & Inhibited & Baseline & Inhibited & \lshift\\
+\midrule
+Primary lung & 79.1 & 81.6 & 16.1 & 76.2 & $+4.00$\\
+HCT116 PacBio & 85.3 & 82.9 & 23.1 & 78.5 & $+3.84$\\
+HCT116 direct RNA & 83.7 & 82.3 & 25.0 & 73.4 & $+3.17$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright Lung values average matched samples within each donor and then donors equally. HCT116 values pool two libraries at each time on each platform. Values of $L$ were calculated before donor averaging.
+\end{minipage}
+\end{center}
+
+
+\clearpage
+\pic{1}{mixture}
+\leg{Figure 2. A change in the mixture of splice backgrounds masks part of the inclusion response.}{\textbf{a}, Each row compares two estimates for the same lung donor. The first three donors contributed three cell types each. The other four contributed airway cells. \textbf{b}, Contributions to the change across four forms, calculated within each matched comparison and then averaged by donor. The first two bars weight each inclusion change by the mean share of its background. The third captures the shift in those shares. \textbf{c}, Change on the shorter-exon background minus change on the longer-exon background. Each row expands the set of transcript models. Lines show 95\% stratified donor bootstrap intervals. The rows use overlapping observations.}
+
+\ssec{Why the overall inclusion change is small}
+Across the four forms, inclusion rose from 75.1\% to 80.0\%, a change of 4.9 percentage points (95\% donor bootstrap interval 2.3--6.8). In three donors this fraction fell slightly even though inclusion rose sharply on the early-stop background (Fig.~2a). These three donors supplied the same three cell types. The difference in changes between backgrounds averaged 59.9 points in this group and 56.0 points in the four airway donors.
+
+The early-stop forms accounted for only 6.5\% of the four transcripts at baseline and 31.9\% after treatment. Weighting each background by its average share gave contributions of $+11.6$ points from early-stop forms and $+1.9$ from later-stop forms. The growing share of the background with lower mean inclusion offset 8.6 points (Fig.~2b). The same calculation gave net changes of $+2.9$ and $+2.7$ points for HCT116 PacBio and direct RNA. The negative contribution of the changing mixture occurred in every lung donor.
+
+\clearpage
+\ssec{How much depends on the transcript annotation?}
+In lung, broadening the four shared chains to 16 models that passed the coding checks reduced the difference in changes from 57.6 to 55.7 points. Including all 36 models with the local junction chain reduced it to 30.0 points. Requiring only the two variable sites gave 30.1 points across 39 models (Fig.~2c). All seven donors retained a positive contrast under every definition. Without conditioning on the acceptor, counting only the choice of junction from the common 40-nucleotide exon gave a 5.2-point increase across annotated paths. In HCT116, expanding from four to five paths changed the mean shift in $L$ from $+3.50$ to $+3.55$.
+
+Baseline inclusion on the shorter-exon background rose from 16.1\% to 46.1\% when all 36 local models were counted. We omitted each model in turn. Removing the main included early-stop form $d$ reduced the 30.0-point contrast to 3.0 points. Removing the skipped form $c$ reduced it to 13.9 points. The largest increase, to 44.5 points, followed removal of model \texttt{ENSG00000117543.23.novel7}. This model skips the exon containing the assumed start codon. It contributed 174 baseline and 170 treated assignments, compared with 80 and 1,657 for form $d$. Local junctions alone cannot distinguish these two forms.
+
+
+\input{direct_results.tex}
+
+\clearpage
+\ssec{A model of relative abundance predicts part of the change}
+Why would a gene with the same predicted stop on both early-stop paths show such a large shift? We used a genome-wide comparison to estimate what the junction count alone would predict. We fitted the model to 541 other genes in three primary lung cell types. Each transcript's abundance during inhibition was multiplied by a weight and the values were normalised within gene to predict the baseline composition. This prediction requires a measured inhibited sample. It cannot infer RNA production or half-life from sequence alone.
+
+The binary model assigned every transcript with at least one qualifying junction a weight of 0.242 relative to transcripts with none. Allowing the weights to vary by junction count gave 0.400 for one junction, 0.110 for two and 0.089--0.123 across the groups with more than two (Fig.~4a). A simplified model assigning weights of 1, 0.400 and 0.107 to zero, one and two or more junctions closely approximated this curve. We call this the two-step model.
+
+We tested the fitted models on genes and donors excluded from training. In 2,908 airway epithelial genes, the mean fraction of the predicted mixture that would have to be reassigned to match baseline was 16.57\% for unchanged proportions, 12.13\% for binary weighting and 11.69\% for the count curve. In 2,496 HCT116 genes, the corresponding errors were 23.82\%, 10.56\% and 8.83\% (Fig.~4b). The panels shared 890 genes, giving 4,514 distinct test genes. The advantage over binary weighting was 0.44 percentage points in lung and 1.73 in HCT116. Gene-resampling intervals were 0.38--0.50 and 1.51--1.95 points, conditional on the fitted model and samples.
+
+Much of this advantage was shared with other features of the transcript. When a model already included stop identity and distances to the nearest qualifying and last junctions, adding an indicator for at least two junctions improved the error by only 0.027 points in lung and 0.050 in HCT116. The forward advantage over binary weighting persisted with a smaller offset, higher coverage and the source expression filter. The additional indicator improved predictions for 47.4\% of lung genes and 50.1\% of HCT116 genes. The small mean gain offers limited evidence for a distinct biochemical effect of a second junction.
+
+For \gene{}, a common multiplier on forms $c$ and $d$ cancels from their ratio and predicts no association shift. The two-step model instead predicts
+\[
+  \Delta L = \log_2(0.400/0.107) \simeq 1.90.
+\]
+Every donor and both HCT116 platforms exceeded that prediction. The difference between the observed and predicted shifts in lung was about 2.09 log$_2$ units. Thus a model that succeeds on average misses a further fourfold change in the ratio of inclusion odds at this locus.
+
+\clearpage
+\pic{1}{screen}
+\leg{Figure 4. A junction-count model identifies splice combinations that a binary classification treats as neutral.}{\textbf{a}, Weights fitted in 541 genes. The vertical axis is logarithmic. Each weight is relative to forms with no qualifying junction. \textbf{b}, Mean total variation between observed and predicted baseline mixtures, with smaller values indicating closer agreement. Geometry includes distances and stop features. The step adds an indicator for at least two qualifying junctions. \textbf{c}, Every lung gene in the differential prediction screen. Each observed change is oriented so a positive value agrees with the model. The dashed line gives the predicted magnitude. Filled circles mark genes for which the two-step model improved conditional likelihood over zero shift. Bold labels identify the two genes with matching four-form sets in HCT116. The \emph{DPH5} gene mean of 3.64 includes both eligible sets. The shared set in Fig.~1 had a shift of 4.00.}
+
+\medskip
+\ssec{How often did the binary classification miss a change?}
+The binary model predicted no shift for 7,210 of 7,456 eligible lung sets. In 5,716 of these, no form had a qualifying junction. Among the remaining 1,494 sets, the two-step model predicted a shift in 29 sets from 24 genes. Twenty genes shifted in the predicted direction, but the specified magnitude improved conditional likelihood for only 13. Only three of the 29 sets met the source expression criterion for every form. These belonged to \gene{} and \vc{}.
+
+In HCT116, 254 of 311 sets had zero binary contrast. Of these, 137 had a qualifying junction and two received a nonzero two-step prediction. Both matched lung sets at every intron boundary. Excluding these two genes left 18 of 22 lung genes moving in the predicted direction and 11 of 22 with a better fit.
+
+\clearpage
+A second lung \gene{} quartet with different upstream splicing shifted by $+3.29$ log$_2$ units. It lacked the expression flag for at least one form. Averaging the two quartets put \gene{} first among the 24 genes. Under the null assumption that one may exchange the treatment labels jointly within each donor, two of 128 sign patterns gave an absolute maximum across the 24 genes as large as observed. This comparison accounts for the 24 fixed genes under that assumption. It cannot account for earlier exploration of models, genes or filters.
+
+At \vc{}, the one- and two-junction paths occur on the opposite row of the four-form table. The corresponding association shift was negative in both studies, as predicted. However, the change in the relevant row differed between studies. Inclusion in that row rose by 14.7 points in lung but changed by only $+2.8$ and $-2.2$ points in HCT116. Much of the HCT116 shift arose from the other row. This example illustrates why an interaction estimate should be accompanied by the underlying conditional proportions.
+
+\ssec{Holding the stop fixed narrows the interpretation}
+We compared forms with one and two qualifying junctions at the same genomic stop, independently of the four-form search. The two-junction class gained relative abundance during inhibition in 161 of 182 lung genes and 20 of 22 HCT116 genes. Requiring at least 20 combined assignments per class in each eligible comparison left 67 of 75 and 17 of 19 genes, respectively, in the same direction.
+
+Among individual pairs with identical intron chains before the stop and the same final genomic junction, the counts were 40 of 46 and seven of seven. A more restrictive analysis exposed the limits of this result. When both transcript ends were also within 50 nucleotides and the sole difference was a cassette exon, three of six lung genes and two of two HCT116 genes showed the predicted direction. Pairs compatible with intron retention contributed to the broader comparison. Such transcripts can differ in nuclear residence and access to translation.\cite{retain}
+
+\ssec{Degradation-rate data do not establish the size of the second step}
+We examined published HCT116 estimates of the degradation rate constant from a time course that used nucleotide labelling to distinguish new RNA from older molecules.\cite{boehm,ezbak,mabin} After adjustment for baseline and simultaneous controls, the rate decreased more for the two-junction class than for the one-junction class in 12 of 14 genes at 12 hours and nine of 14 at 24 hours. Median differences were $-0.25$ and $-0.22$ log$_2$ units. Neither early-stop \gene{} form had a reported degradation-rate change in the source summary. The available kinetic data therefore cannot assign the large association shift at \gene{} to differential degradation.
+
+\clearpage
+\section*{Discussion}
+A single exon can occupy different functional positions in transcripts of the same gene. At \gene{}, inclusion of a 104-nucleotide cassette changes the predicted coding sequence on one splice background. On the other it adds a downstream exon junction while leaving the predicted coding sequence intact. In lung and HCT116 cells, the largest redistribution after perturbation occurred on this second background. An analysis restricted to whether an RNA has a stop sufficiently far upstream of a junction would treat inclusion and skipping as equivalent there.
+
+The principle that RNA loss can affect apparent splice coordination has precedents in long-read studies.\cite{tilgner,review} Likewise, downstream intron number was already implicated by reporter experiments and transcriptome studies.\cite{hoek,kar} Our analysis connects these observations to a specific measurement problem. In three donors the overall inclusion change even had the opposite sign from the change among early-stop forms. Reporting inclusion separately by upstream acceptor exposes this difference. The contrast is largest for the shared quartet, which we selected after examining both datasets. Neither dataset constitutes a prospective replication.
+
+The two studies differ in which early-stop form has the longer annotated 3$'$ untranslated region. In lung, the included early-stop form $d$ has 1,195 nucleotides after its stop and the skipped form $c$ has 1,456. In HCT116 the lengths are 1,195 and 1,080. A positive association shift therefore occurs with opposite length orderings. This weakens a simple explanation based on annotated length alone. Intron chains do not resolve the ends of individual molecules.
+
+Prior work on SF3B1-associated splicing reported an alternative \gene{} acceptor, including a 14-nucleotide displacement in uveal melanoma.\cite{diaz,dph} Here the acceptors differ by 43 nucleotides. Our analysis concerns how inclusion of another exon varies with the upstream choice and the state of RNA surveillance. It does not implicate an SF3B1 mutation in these samples.
+
+Several explanations remain compatible with the observations. Extra downstream exon junction complexes could increase the probability that a terminating ribosome elicits NMD. Actual complex occupancy, the distance to the final junction and the sequence brought into the untranslated region may all contribute.\cite{moore,hoek,nmd2} Changing the cassette also changes the distance to the RNA end on otherwise identical paths. Variation in polyadenylation and RNA-binding proteins can modify the response to UPF1 perturbation.\cite{hogg,alts} The modest additional value of junction count after distance adjustment is consistent with several of these features carrying overlapping information.
+
+The cell may also change which transcripts it makes. At steady state, abundance depends on both the rate of production and the rate of loss. Under perturbation the system need not be at steady state. In addition, inhibiting NMD can change the abundance of splicing regulators, which can in turn change splice choice.\cite{sureau,lareau,ni,colombo} Neither a large shift in the four-form table nor its recurrence after perturbing two factors establishes unchanged synthesis. The weaker result when all locally compatible transcripts were pooled reinforces this limitation.
+
+\input{discussion_end.tex}
+
+
+
+\clearpage
+\section*{Methods}
+\ssec{Design and data sources}
+We reanalysed public human RNA data. The analysis was exploratory. We specified the main gene split and prediction comparisons before fitting the weights, after earlier work on four-form sets. We chose the simplified two-step model after inspecting the fitted curve. We then identified \gene{} and \vc{}, examined the counts and added the read comparisons. The mixture decomposition and exclusions of individual transcripts followed inspection of the locus. Neither the selected loci nor the simplified model were preregistered.
+
+Leshem et al. released PacBio Iso-Seq transcript models, IsoCall counts, sample labels and SQANTI classifications for 26 primary lung samples.\cite{lung,sqanti,sqanti3} Vehicle and SMG1 inhibitor samples were paired by donor and cell type. Alveolar type 2 cells, fibroblasts and microvascular endothelial cells came from donors 001V, 027U and 029T. Airway epithelial cells came from 010R, 017Q, 047N and 066Q. We treated donor as the biological unit. The four airway donors did not contribute the other three cell types, so differences between groups cannot be assigned uniquely to cell type.
+
+For HCT116 we used the NMDRHT transcript structures and counts from Boehm et al. (E-MTAB-14725 and Zenodo record 15047819).\cite{boehm} We pooled the two libraries within each platform at zero and 12 hours after initiation of UPF1 depletion. We report PacBio and Oxford Nanopore direct RNA data separately because their library preparation and error profiles differ.\cite{native,longbench} Comparisons by library index assess sensitivity to pooling. Both platforms sampled the same biological system. Time-dependent effects may contribute to this baseline comparison.
+
+\ssec{Coding and structural checks}
+We represented a transcript by its ordered intron boundaries on GRCh38. We used the MANE Select initiation coordinate from GENCODE release 49 and required agreement with the source coding start.\cite{gencode,mane} We reconstructed the spliced sequence from the hg38 reference in transcriptional orientation, required an ATG and located the first in-frame stop. Its final base had to match the source coding endpoint. We required at least two exons and excluded explicit lung intron-retention classifications. The resulting models establish a consistent reading frame under the chosen initiation assumption. We did not independently establish translation initiation on each RNA.
+
+We omitted models whose final junction was 50--55 nucleotides beyond the last stop base. For all other models we counted junctions at least 56 nucleotides after that base along the mature RNA. Junctions upstream of the stop contributed zero. In total 221,338 lung models in 14,642 genes and 24,764 HCT116 models in 11,609 genes passed the coding checks. Of these, 55,380 and 6,172, respectively, had at least one qualifying junction.
+
+The \gene{} locus is on the minus strand of chromosome 1. In one-based inclusive genomic coordinates, the two alternative exon starts are 101,001,587 and 101,001,544. The cassette spans 100,992,637--100,992,740. We independently retranslated the four paths in each dataset from position 101,025,443. Forms $c$ and $d$ have identical coding sequences ending at 101,001,509. Any inclusive distance threshold from 50 through 82 nucleotides gives the same qualifying counts for these four forms.
+
+\clearpage
+\ssec{Prediction of baseline RNA mixtures}
+Let $T_i$ be the assigned count of transcript $i$ under inhibition and $C_i$ its baseline count in a matched comparison. We predicted the share of baseline RNA among eligible transcripts of the same gene as
+\[
+  \widehat p_i=\frac{(T_i+0.5)\exp(x_i^\mathsf{T}\beta)}
+  {\sum_j (T_j+0.5)\exp(x_j^\mathsf{T}\beta)}.
+\]
+We minimised mean cross entropy against $p_i=C_i/\sum_j C_j$ by numerical optimisation. We scored total variation, $\tfrac12\sum_i|p_i-\widehat p_i|$. Each cell type contributed equally within donor, each donor equally within gene and each gene equally within panel. For HCT116, platforms received equal weight within gene. Forms with zero counts remained eligible. Filtering required both junction classes (zero and at least one), 20 total assignments per arm in a comparison and at least two donors or both platforms. This makes prediction conditional on coverage in both arms.
+
+We fitted on odd-autosome lung genes absent from the HCT116 verified pool using the three donors with multiple cell types. We reserved genes from earlier binary-directional screens, genes with a nonzero binary contrast across complete three-choice sets and four pilot genes (\emph{PGS1}, \emph{SLC39A9}, \emph{IDH3B} and \emph{ZNF346}). We excluded the reserved genes from the main prediction scores. We applied the weights without refitting to even-autosome genes in four new lung donors and to HCT116. Training and test genes were disjoint by symbol and gene identifier. The tests contained 67,385 and 8,337 transcript paths, respectively.
+
+Predictors were no change, a single indicator for any qualifying junction, a linear effect of count on log weight, or separate indicators for 1, 2, 3, 4--5, 6--9 and at least 10. The two-step model used indicators for at least one and at least two. The geometry comparison included the first indicator, whether a qualifying form shared the reference stop, log-transformed nearest and last qualifying distances, and indicators for a nearest distance below 100 nucleotides and a coding length below 200 nucleotides among qualifying forms. Distance and short-length terms were set to zero for forms without qualifying junctions. The short coding term fitted to zero. We compared this model with and without the second indicator. Sensitivity analyses reduced the offset to 0.05, required 100 assignments or restricted lung transcripts to the source expression list. We resampled paired gene errors 5,000 times within test panel with fitted coefficients fixed.
+
+\ssec{Screen for disagreement between models}
+We enumerated combinations of two alternative donors, acceptors or single cassette exons, requiring all four intron chains to occur, with at least one unchanged intron separating the events. All remaining introns had to agree. Chains with ambiguous transcript identities were excluded from coding comparisons. We required five assignments per form across all libraries, 20 per condition across the four forms in a matched comparison, and at least two assignments in each row and column margin per condition. A set required three eligible lung donors or both HCT116 platforms. We excluded pilot and training genes from this screen. Each set contained four verified coding models with the same initiation coordinate.
+
+
+\clearpage
+For paths $(a,b,c,d)$ ordered by the binary choices $(00,01,10,11)$, we used
+\[
+ L=\log_2\frac{(a+0.5)(d+0.5)}{(b+0.5)(c+0.5)},\qquad
+ \Delta L=L_{\rm perturbed}-L_{\rm baseline}.
+\]
+For \gene{}, $a$ and $c$ skip the cassette. We calculated the inclusion fractions $b/(a+b)$ and $d/(c+d)$ directly, with no offset. If baseline proportions are proportional to perturbed proportions times weights $w_i$, the predicted shift in the underlying log odds ratio is $-\log_2(w_aw_d/w_bw_c)$. This identity applies to proportions before smoothing. For the disagreement screen we retained sets with zero binary prediction and at least one qualifying junction among the four forms. Within this subset we identified nonzero two-step predictions. The source expression criterion required all four models to appear on the expressed-isoform list distributed by Leshem et al. We oriented each observed change by the sign of its prediction before averaging sets within genes. Shared sets required identical four intron chains in both studies.
+
+For the conditional score we treated integer assignments as count tables and fixed all two-way margins of each $2\times2\times2$ table.\cite{agresti} Let $s=(1,-1,-1,1)$. Feasible tables have counts $C-ks$ and $T+ks$ for integers $k$ keeping every count nonnegative. Given a predicted shift $\delta$ in log$_2$ units, their conditional probabilities are proportional to
+\[
+  \frac{2^{k\delta}}{\prod_i(C_i-ks_i)!\,(T_i+ks_i)!}.
+\]
+We compared the log probability of the observed table ($k=0$) with that under $\delta=0$, omitting fractional tables. We averaged gains within donors, then within sets and genes. For the common \gene{} shift we maximised the summed conditional log likelihood across comparisons. This describes the count tables without treating reads as biological replicates.
+
+For the raw-read comparisons we pooled counts by condition and inverted the two inclusive conditional tails at 0.025 to obtain equal-tailed 95\% intervals. These quantify table sampling under the model and omit library and biological variation.\par
+We enumerated all $3^3 \times 4^4 = 6{,}912$ ordered bootstrap samples of donors within the two groups, retaining all measurements from each selected donor. Intervals are the 2.5th and 97.5th percentiles. With so few donors, these intervals describe sensitivity to the observed sample. For the sign check we enumerated all $2^7$ joint donor sign changes, applying each sign to all comparisons and genes for that donor. We compared the largest absolute gene mean under each pattern with the observed maximum. This test assumes exchangeability under the null and a fixed candidate set.
+
+\ssec{Sensitivity to splice background and stop position}
+For the expanded \gene{} comparison, we pooled transcripts with the same junctions from the variable acceptor through the final exon, allowing other upstream structures. We repeated this with and without coding verification. In the broadest comparison we required only the variable acceptor junction and the junction from the 40-nucleotide exon to the cassette or last exon. A separate estimate used this latter choice alone. All estimates used transcript assignments. For each of the 36 local models we recomputed the contrast after excluding that model from both arms. In the broader same-stop comparison, we pooled forms with one or two qualifying junctions within gene and genomic stop. Each comparison required at least ten assignments per condition and five per class across the conditions. We averaged log$_2$ changes in the two-to-one abundance ratio with half counts, first within donor and then across at least two donors or both platforms. We took the median over stops per gene. Pair-level analyses instead required individual transcripts to pass the same coverage rules and took gene medians across eligible pairs.
+
+\clearpage
+\ssec{Decomposition of cassette inclusion}
+Let $w=(c+d)/(a+b+c+d)$, $u=b/(a+b)$ and $v=d/(c+d)$. Overall inclusion among these four forms is $P=(1-w)u+wv$. With bars denoting the mean of the two conditions and $\Delta$ denoting perturbed minus baseline, the symmetric decomposition of a difference in rates\cite{kitagawa} gives
+\[
+ \Delta P=(1-\bar w)\Delta u+\bar w\Delta v+(\bar v-\bar u)\Delta w.
+\]
+We calculated each term before averaging over cell types within donors and over donors. This identity describes composition without assigning a cause to any term.
+
+\ssec{Read-level verification}
+We sampled the first 1,000,000 Sequence Read Archive records per run without selecting on locus counts.\cite{sra} For HCT116 we used ERR15909903, ERR15909904, ERR15909907 and ERR15909908. For NCI-H838 (GSE354640) we used the higher-numbered of two runs per technical library, SRR41754540, SRR41754538 and SRR41754536 for vehicle and SRR41754534, SRR41754532 and SRR41754530 for SMG1 inhibitor (600 nM, 24 hours).\cite{burger} Sample identities were checked against archive metadata. We extracted the READ column with VDB 3.4.1. Sequence digests were recorded in 250,000-record batches. Prefix sampling is reproducible but can reflect run order. Counts describe a subset of each experiment.
+
+We searched both orientations for exact matches extending ten nucleotides on each side of the variable acceptor and the junction from the 40-nucleotide exon to either the cassette or the last exon. Both choices had to occur once, on the same strand, in transcript order and at the expected spacing within three bases per detected interval. We rejected contradictory choices. We repeated the calls with eight and 14 bases per flank. We separately required the intervening junction and the expected cassette exit, then all upstream junctions with consistent spacing. The latter confirms the expected junction series but does not locate the RNA ends or establish translation. We realigned the ten-base calls against the local hg38 sequence (chromosome 1, bases 100,988,001--101,028,000) with minimap2 in high-accuracy splice mode.\cite{minimap} This procedure checks the calls among selected reads. It cannot measure losses to sequencing errors, establish genome-wide uniqueness or eliminate amplification bias.
+
+We screened 10,215,264 Nanopore reads from six HeLa libraries deposited under E-MTAB-10452 (runs ERR5880581 through ERR5880586).\cite{kar} After verifying file sizes, read totals and archive MD5 values, we nominated reads with two 16-base matches to a library of exonic sequences, separated by at least 25 bases on the read. We aligned to local \gene{} and \vc{} reference regions with minimap2 in splice mode using a 14-base seed. We retained primary mappings with mapping quality at least 20 and counted exact intron boundaries, with separate flank and coordinate sensitivity checks. We pooled the two control libraries for the UPF1 comparison. SMG6, SMG7 and double knockdowns were kept separate. The HeLa and PacBio procedures differ because of their read error profiles.
+
+\ssec{Kinetic comparison}
+For each transcript with matched estimates in the NMDRHT EZbakR table (TPM02), we subtracted the tagged baseline and simultaneous control log$_2$ degradation-rate changes from the tagged change at each time. All three are relative to the control baseline. We compared medians within each junction class per gene, allowing different stops. Missing estimates remained missing. These comparisons do not propagate uncertainty in the source rate estimates. We also computed $L$ from RSEM expected counts for 18 short-read libraries and compared changes in mean $L$ in the tagged and control series.\cite{rsem,boehm,mabin}
+
+\clearpage
+\section*{Supplementary information}
+\pic{1}{allcells}
+\leg{Supplementary Figure S1. Counts underlying every matched \emph{DPH5} comparison.}{\textbf{a}, The two conditional inclusion fractions in each matched comparison. Open circles are baseline measurements. Filled diamonds are the perturbed measurements. Points are displaced vertically within a row to distinguish near-coincident observations. AT2, alveolar type 2 cells. FB, fibroblasts. MV, microvascular endothelial cells. LAE, airway epithelial cells. The first three cell types share donors. The last two rows represent HCT116 platforms. \textbf{b}, The deposited counts in the order shown in Fig.~1a. Each HCT116 row pools two libraries per time. The later-stop fraction uses $b/(a+b)$ and the early-stop fraction uses $d/(c+d)$.}
+
+\bigskip
+\leg{Supplementary Table S1. HeLa reads spanning both variable sites.}{Each row represents one Nanopore library from E-MTAB-10452. The final column gives included reads over all reads on the shorter-exon background. The first two libraries were pooled for Fig.~3.}
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Condition & Accession & $a$ & $b$ & $c$ & $d$ & $d/(c+d)$\\
+\midrule
+Control 1 & ERR5880581 & 6 & 63 & 5 & 4 & 4/9\\
+Control 2 & ERR5880582 & 21 & 111 & 10 & 7 & 7/17\\
+UPF1 knockdown & ERR5880586 & 18 & 55 & 6 & 0 & 0/6\\
+SMG6 knockdown & ERR5880583 & 3 & 33 & 2 & 5 & 5/7\\
+SMG7 knockdown & ERR5880585 & 13 & 65 & 5 & 6 & 6/11\\
+SMG6 and SMG7 knockdown & ERR5880584 & 7 & 14 & 0 & 6 & 6/6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\clearpage
+\input{readtable.tex}
+\input{closing.tex}
+\clearpage
+\interlinepenalty=10000
+\input{references.tex}
+\end{document}
+

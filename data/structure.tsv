@@ -1,0 +1,17 @@
+scope	panel	structure	genes	positive	log2
+all	hct	cassette	14	13	1.932509691
+all	hct	nested	8	7	1.59318886
+all	hct	other	3	3	2.062963856
+all	lung	cassette	74	67	1.061390974
+all	lung	nested	58	51	1.178540288
+all	lung	other	66	51	1.240904668
+same_last_prefix	hct	cassette	3	3	1.881870369
+same_last_prefix	hct	nested	4	4	1.676402451
+same_last_prefix	lung	cassette	18	15	0.7649254948
+same_last_prefix	lung	nested	21	19	1.917187938
+same_last_prefix	lung	other	10	8	0.5231902245
+tight	hct	cassette	2	2	2.469020021
+tight	hct	nested	4	4	1.676402451
+tight	lung	cassette	6	3	-0.1488225877
+tight	lung	nested	8	8	2.374763001
+tight	lung	other	3	3	0.4375782696

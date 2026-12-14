@@ -1,0 +1,13 @@
+local_input	source	sha256_local
+isopair.zip	https://zenodo.org/api/records/22691785/files/isopair.zip/content	a9e9aab8ed8d70f0bfd1d0f71b72a838c1dd3f757527dce86fd6555eb7558812
+sqanti.zip	https://zenodo.org/api/records/22691785/files/sqanti.zip/content	ba6233c0136c070c0345fffec879d2c6756b40bdb54faecaa0cf867618edf58a
+nmd_isocall_4ct.gtf.gz	https://zenodo.org/api/records/22691785/files/nmd_isocall_4ct.gtf.gz/content	08ec07f615e066a9ce7dd2605f398ac1ae57f5d2a1bc0594a494ebe12bb43ec4
+nmd_isocall_counts_4ct.csv	https://zenodo.org/api/records/22691785/files/nmd_isocall_counts_4ct.csv/content	53f4b9566b934bbc8e7e6bfa2fdc792a3a8abef94d3a0c9bf36d95d9db681c70
+pheno_4ct.csv	https://zenodo.org/api/records/22691785/files/pheno_4ct.csv/content	c76e51d9cbec7174cae6da7ab0bcfa03dd119011e906b0ddf4d1a877983c4502
+atlaslong.csv.gz	https://doi.org/10.5281/zenodo.15047819	fb5a1a08cd55d39724a3a11a684062a77545c64c265614350a50af3a71a58b2a
+atlas.gtf.gz	https://doi.org/10.5281/zenodo.15047819	300b68194107d42a72bef147b2d2575ac81df99d5aa1d9f96211b66da8f31ce3
+mapped.tsv.gz	Derived from atlas and Table S3 using pair.py	27d61aec4399750d5ccb4b6ca1f4c0efd37c3b045412cc294572236bc3302956
+UPF1_NMDRHT_EZbakR_TEC_combined_TPM02.csv	https://doi.org/10.5281/zenodo.15047819	e579983d81f725b01722c095c9e6da006bdb649621554124efb2557e5515f8fc
+annotation.gz	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/gencode.v49.primary_assembly.annotation.gtf.gz	5cabe88e93064851dc6cb826efe0e8b7babf7985e73df280cfb05910d05cd023
+reference.tsv.gz	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/gencode.v49.primary_assembly.annotation.gtf.gz	99871be597a13500c3047f86bd9a6aa09fcabbc4946e30242bfe9591f03418c2
+hg38.fa.gz	https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz	c1dd87068c254eb53d944f71e51d1311964fce8de24d6fc0effc9c61c01527d4

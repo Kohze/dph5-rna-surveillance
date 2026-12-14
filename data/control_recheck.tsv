@@ -1,0 +1,10 @@
+panel	set	metric	pairs	flagged	higher	median	mean
+lung	original	weak	189	13	169	2.336335696	2.320060875
+lung	original	adj_weak	189	13	153	0.890998201	1.13549356
+lung	remove_affected	weak	176	13	160	2.365577097	2.371408498
+lung	remove_affected	adj_weak	176	13	145	0.941227868	1.180172484
+lung	verified_unaffected	weak	122	13	110	2.344874274	2.324054747
+lung	verified_unaffected	adj_weak	122	13	97	0.8459044235	1.159703705
+hct	original	weak	54	1	49	1.9232604	2.100743345
+hct	remove_affected	weak	53	1	48	1.937711347	2.133967887
+hct	verified_unaffected	weak	50	1	45	2.062427665	2.184895163

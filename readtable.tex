@@ -1,0 +1,23 @@
+\leg{Supplementary Table S2. Both splice choices on the same PacBio read.}{Each row represents the first million records from one run. Columns $a$--$d$ follow Fig.~1a. The two diagnostic junctions each required ten exactly matching nucleotides per flank. The NCI-H838 libraries are technical replicates. The HCT116 runs are a subset of the source experiment used for Table~1.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr rrrr@{}}
+\toprule
+System & Condition & Accession & $a$ & $b$ & $c$ & $d$ & $L$\\
+\midrule
+HCT116 & 0 h & ERR15909903 & 5 & 28 & 3 & 1 & $-3.60$\\
+HCT116 & 0 h & ERR15909904 & 5 & 21 & 5 & 2 & $-3.10$\\
+\addlinespace[4pt]
+HCT116 & 12 h & ERR15909907 & 5 & 33 & 3 & 19 & $-0.13$\\
+HCT116 & 12 h & ERR15909908 & 4 & 29 & 8 & 23 & $-1.25$\\
+\addlinespace[4pt]
+NCI-H838 & Vehicle & SRR41754540 & 4 & 58 & 1 & 3 & $-2.48$\\
+NCI-H838 & Vehicle & SRR41754538 & 6 & 72 & 4 & 4 & $-3.48$\\
+NCI-H838 & Vehicle & SRR41754536 & 11 & 70 & 1 & 5 & $-0.74$\\
+\addlinespace[4pt]
+NCI-H838 & SMG1 inhibitor & SRR41754534 & 17 & 68 & 11 & 31 & $-0.52$\\
+NCI-H838 & SMG1 inhibitor & SRR41754532 & 19 & 61 & 4 & 15 & $+0.13$\\
+NCI-H838 & SMG1 inhibitor & SRR41754530 & 12 & 53 & 7 & 23 & $-0.45$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent With eight, ten and 14 matching nucleotides per side, the pooled two-site shifts were $+2.85$, $+2.69$ and $+2.65$ log$_2$ units in HCT116 and $+2.01$, $+1.99$ and $+2.05$ in NCI-H838. Requiring exact spacing across the local junctions, including the cassette exit for included reads, gave $+1.68$ and $+1.99$ at ten bases per side. These comparisons use overlapping reads.

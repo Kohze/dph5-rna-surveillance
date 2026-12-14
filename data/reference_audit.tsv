@@ -1,0 +1,47 @@
+key	pmid	title	journal	year	doi
+wang	18978772	Alternative isoform regulation in human tissue transcriptomes.	Nature	2008	10.1038/nature07509
+tilgner2	25985263	Comprehensive transcriptome analysis using synthetic long-read sequencing reveals molecular co-association of distant splicing events.	Nat Biotechnol	2015	10.1038/nbt.3242
+tilgner	29196558	Microfluidic isoform sequencing shows widespread splicing coordination in the human transcriptome.	Genome Res	2018	10.1101/gr.230516.117
+glinos	35922509	Transcriptome variation in human tissues revealed by long-read sequencing.	Nature	2022	10.1038/s41586-022-05035-y
+review	41053423	Elucidating the coordination of RNA processing using short-read and long-read RNA-sequencing methods.	Nat Rev Mol Cell Biol	2026	10.1038/s41580-025-00895-4
+lewis	12502788	Evidence for the widespread coupling of alternative splicing and nonsense-mediated mRNA decay in humans.	Proc Natl Acad Sci U S A	2003	10.1073/pnas.0136770100
+sureau	11285241	SC35 autoregulates its expression by promoting splicing events that destabilize its mRNAs.	EMBO J	2001	10.1093/emboj/20.7.1785
+lareau	17361132	Unproductive splicing of SR genes associated with highly conserved and ultraconserved DNA elements.	Nature	2007	10.1038/nature05676
+ni	17369403	Ultraconserved elements are associated with homeostatic control of splicing regulators by alternative splicing and nonsense-mediated decay.	Genes Dev	2007	10.1101/gad.1525507
+globalsp	39223315	Global impact of unproductive splicing on human gene expression.	Nat Genet	2024	10.1038/s41588-024-01872-x
+lehir	11118221	The spliceosome deposits multiple proteins 20-24 nucleotides upstream of mRNA exon-exon junctions.	EMBO J	2000	10.1093/emboj/19.24.6860
+moore	26670016	The exon junction complex as a node of post-transcriptional networks.	Nat Rev Mol Cell Biol	2016	10.1038/nrm.2015.7
+nagy	9644970	A rule for termination-codon position within intron-containing genes: when nonsense affects RNA abundance.	Trends Biochem Sci	1998	10.1016/s0968-0004(98)01208-0
+thermann	9628884	Binary specification of nonsense codons by splicing and cytoplasmic translation.	EMBO J	1998	10.1093/emboj/17.12.3484
+nmd	23072888	NMD: a multifaceted response to premature translational termination.	Nat Rev Mol Cell Biol	2012	10.1038/nrm3454
+kurosaki	30992545	Quality and quantity control of gene expression by nonsense-mediated mRNA decay.	Nat Rev Mol Cell Biol	2019	10.1038/s41580-019-0126-2
+singh	18447585	A competition between stimulators and antagonists of Upf complex recruitment governs human nonsense-mediated mRNA decay.	PLoS Biol	2008	10.1371/journal.pbio.0060111
+hogg	21029861	Upf1 senses 3'UTR length to potentiate mRNA decay.	Cell	2010	10.1016/j.cell.2010.10.005
+hurt	23766421	Global analyses of UPF1 binding and function reveal expanded scope of nonsense-mediated mRNA decay.	Genome Res	2013	10.1101/gr.157354.113
+hoek	31155380	Single-Molecule Imaging Uncovers Rules Governing Nonsense-Mediated mRNA Decay.	Mol Cell	2019	10.1016/j.molcel.2019.05.008
+lindeboom	27618451	The rules and impact of nonsense-mediated mRNA decay in human cancers.	Nat Genet	2016	10.1038/ng.3664
+teran	34216550	Nonsense-mediated decay is highly stable across individuals and tissues.	Am J Hum Genet	2021	10.1016/j.ajhg.2021.06.008
+kar	34389041	Nanopore sequencing reveals endogenous NMD-targeted isoforms in human cells.	Genome Biol	2021	10.1186/s13059-021-02439-3
+mabin	42458539	Uncovering the isoform-resolution kinetic landscape of nonsense-mediated mRNA decay with EZbakR.	Genome Biol	2026	10.1186/s13059-026-04204-w
+metrics	43109051	Estimation of splicing metrics for NMD-sensitive transcripts.	NAR Genom Bioinform	2026	10.1093/nargab/lqag145
+lung		Long Read RNA Sequencing in Primary Lung Cell Types Reveals Principles of Nonsense-Mediated Decay. Version 7, data set.	Zenodo	2026	10.5281/zenodo.22691785
+boehm	40934927	Rapid UPF1 depletion illuminates the temporal dynamics of the NMD-regulated human transcriptome.	Mol Cell	2025	10.1016/j.molcel.2025.08.015
+burger		Long-read RNA sequencing of NCI-H838 non-small cell lung cancer cells following pharmacological SMG1 kinase inhibition.	NCBI Gene Expression Omnibus	2026	
+rsem	21816040	RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome.	BMC Bioinformatics	2011	10.1186/1471-2105-12-323
+longbench	38849569	Systematic assessment of long-read RNA-seq methods for transcript identification and quantification.	Nat Methods	2024	10.1038/s41592-024-02298-3
+retain	25561496	Detained introns are a novel, widespread class of post-transcriptionally spliced introns.	Genes Dev	2015	10.1101/gad.247361.114
+ezbak	40609070	Expanding and improving analyses of nucleotide recoding RNA-seq experiments with the EZbakR suite.	PLoS Comput Biol	2025	10.1371/journal.pcbi.1013179
+diaz	26842708	Cancer-associated SF3B1 mutations affect alternative splicing by promoting alternative branchpoint usage.	Nat Commun	2016	10.1038/ncomms10615
+dph	34031440	Improved methods for RNAseq-based alternative splicing analysis.	Sci Rep	2021	10.1038/s41598-021-89938-2
+nmd2	32621609	CASC3 promotes transcriptome-wide activation of nonsense-mediated decay by the exon junction complex.	Nucleic Acids Res	2020	10.1093/nar/gkaa564
+alts	32542372	Activation and inhibition of nonsense-mediated mRNA decay control the abundance of alternative polyadenylation products.	Nucleic Acids Res	2020	10.1093/nar/gkaa491
+colombo	27864472	Transcriptome-wide identification of NMD-targeted human mRNAs reveals extensive redundancy between SMG6- and SMG7-mediated degradation pathways.	RNA	2017	10.1261/rna.059055.116
+sqanti	29440222	SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length transcriptome identification and quantification.	Genome Res	2018	10.1101/gr.222976.117
+sqanti3	38509328	SQANTI3: curation of long-read transcriptomes for accurate identification of known and novel isoforms.	Nat Methods	2024	10.1038/s41592-024-02229-2
+native	31740818	Nanopore native RNA sequencing of a human poly(A) transcriptome.	Nat Methods	2019	10.1038/s41592-019-0617-2
+gencode	39565199	GENCODE 2025: reference gene annotation for human and mouse.	Nucleic Acids Res	2025	10.1093/nar/gkae1078
+mane	35388217	A joint NCBI and EMBL-EBI transcript set for clinical genomics and research.	Nature	2022	10.1038/s41586-022-04558-8
+agresti	11523078	Exact inference for categorical data: recent advances and continuing controversies.	Stat Med	2001	10.1002/sim.738
+kitagawa		Components of a difference between two rates.	J Am Stat Assoc	1955	10.1080/01621459.1955.10501299
+sra	21062823	The sequence read archive.	Nucleic Acids Res	2011	10.1093/nar/gkq1019
+minimap	29750242	Minimap2: pairwise alignment for nucleotide sequences.	Bioinformatics	2018	10.1093/bioinformatics/bty191

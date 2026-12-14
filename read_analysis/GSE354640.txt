@@ -1,0 +1,12 @@
+^SAMPLE = GSM10199552
+!Sample_title = H838_24h_DMSO_rep1
+^SAMPLE = GSM10199553
+!Sample_title = H838_24h_DMSO_rep2
+^SAMPLE = GSM10199554
+!Sample_title = H838_24h_DMSO_rep3
+^SAMPLE = GSM10199555
+!Sample_title = H838_24h_600nM_SMG-1i_rep1
+^SAMPLE = GSM10199556
+!Sample_title = H838_24h_600nM_SMG-1i_rep2
+^SAMPLE = GSM10199557
+!Sample_title = H838_24h_600nM_SMG-1i_rep3
